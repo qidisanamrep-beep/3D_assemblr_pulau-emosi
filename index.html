@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mockup Media Pembelajaran Interaktif - Pulau Emosi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-base: #020202;
+            --bg-card: #080808;
+            --bg-elevated: #0A0A0A;
+            --border-main: rgba(255,255,255,0.08);
+            --border-light: rgba(255,255,255,0.04);
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255,255,255,0.7);
+            --text-muted: rgba(255,255,255,0.4);
+            --accent: #818CF8;
+            --accent-deep: #6366F1;
+            --accent-glow: rgba(99,102,241,0.15);
+            --success: #34D399;
+            --danger: #F87171;
+            --warning: #FBBF24;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-secondary);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .main-container {
+            width: 100vw;
+            height: 56.25vw;
+            max-height: 100vh;
+            max-width: 177.78vh;
+            display: flex;
+            background-color: var(--bg-base);
+            position: relative;
+            box-shadow: 0 25px 60px -12px rgba(0,0,0,0.7);
+            border: 1px solid var(--border-main);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .left-panel {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-main);
+            background: var(--bg-base);
+            position: relative;
+            z-index: 1;
+        }
+
+        .panel-header {
+            padding: 18px 24px;
+            background: linear-gradient(135deg, var(--bg-elevated), var(--bg-card));
+            border-bottom: 1px solid var(--border-main);
+            position: relative;
+            overflow: hidden;
+        }
+        .panel-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 24px;
+            right: 24px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-deep), transparent);
+            border-radius: 1px;
+        }
+        .panel-header h1 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .panel-header h1 .icon-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--accent-glow);
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .panel-header h1 .icon-wrap svg {
+            width: 16px;
+            height: 16px;
+            color: var(--accent);
+        }
+        .metadata {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+        .metadata strong {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .navigation-tabs {
+            display: flex;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-main);
+            padding: 0 8px;
+            gap: 2px;
+        }
+        .tab-button {
+            flex: 1;
+            padding: 12px 8px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            position: relative;
+            font-family: inherit;
+            letter-spacing: -0.01em;
+        }
+        .tab-button::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 16px;
+            right: 16px;
+            height: 2px;
+            background: transparent;
+            border-radius: 1px 1px 0 0;
+            transition: background 0.2s ease;
+        }
+        .tab-button:hover {
+            color: var(--text-secondary);
+            background-color: rgba(255,255,255,0.02);
+        }
+        .tab-button.active {
+            color: var(--accent);
+        }
+        .tab-button.active::after {
+            background: var(--accent);
+        }
+
+        .content-body {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            font-size: 0.875rem;
+            line-height: 1.7;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeSlideIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content h3 {
+            color: var(--text-primary);
+            margin-top: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .info-card {
+            background-color: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-main);
+            border-left: 3px solid var(--accent);
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border-radius: 0 8px 8px 0;
+            transition: background-color 0.15s ease;
+        }
+        .info-card:hover {
+            background-color: rgba(255,255,255,0.035);
+        }
+        .info-card h4 {
+            margin: 0 0 6px 0;
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .info-card p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+        }
+        .info-card ol, .info-card ul {
+            margin: 4px 0 0 0;
+            padding-left: 20px;
+            color: var(--text-secondary);
+        }
+        .info-card li {
+            margin-bottom: 4px;
+            font-size: 0.84rem;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .quiz-question {
+            font-weight: 500;
+            margin-bottom: 18px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .option-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 11px 14px;
+            background-color: rgba(255,255,255,0.02);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1px solid var(--border-light);
+            font-size: 0.84rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+        .option-label:hover {
+            background-color: rgba(255,255,255,0.05);
+            border-color: var(--border-main);
+        }
+        .option-label.selected {
+            background-color: var(--accent-glow);
+            border-color: rgba(99,102,241,0.3);
+            color: var(--text-primary);
+        }
+        .option-label input {
+            margin-right: 12px;
+            margin-top: 3px;
+            accent-color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            gap: 10px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+            font-size: 0.8rem;
+            letter-spacing: -0.01em;
+        }
+        .btn-prev {
+            background: rgba(255,255,255,0.06);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-main);
+        }
+        .btn-prev:hover { background: rgba(255,255,255,0.1); color: var(--text-primary); }
+        .btn-prev:disabled { opacity: 0.3; cursor: not-allowed; }
+        .btn-next {
+            background: var(--text-primary);
+            color: var(--bg-base);
+        }
+        .btn-next:hover { background: rgba(255,255,255,0.9); }
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-accent:hover { background: var(--accent-deep); }
+
+        .progress-bar-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 2px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-result {
+            display: none;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        .score-badge {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 16px 0;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--success), #10B981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .score-badge.low {
+            background: linear-gradient(135deg, var(--warning), #F59E0B);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        .score-badge.fail {
+            background: linear-gradient(135deg, var(--danger), #EF4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        .result-feedback {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 360px;
+            margin: 0 auto 24px;
+        }
+
+        /* ====== RIGHT PANEL ====== */
+        .right-panel {
+            width: 50%;
+            height: 100%;
+            position: relative;
+            background-color: #050505;
+        }
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .ar-indicator {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--accent);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            pointer-events: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            letter-spacing: 0.08em;
+            border: 1px solid rgba(99,102,241,0.2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 10;
+        }
+        .ar-indicator .pulse-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite;
+        }
+
+        .panel-label {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border-light);
+            pointer-events: none;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .content-body::-webkit-scrollbar {
+            width: 4px;
+        }
+        .content-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .content-body::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+        }
+        .content-body::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .tag-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .tag svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border-light);
+            margin: 16px 0;
+        }
+
+        .q-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: var(--accent-glow);
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <!-- ====== PANEL KIRI: MATERI & INTERAKSI ====== -->
+        <div class="left-panel">
+            <div class="panel-header">
+                <h1>
+                    <span class="icon-wrap"><i data-lucide="volcano"></i></span>
+                    Pulau Emosi: Self-Management
+                </h1>
+                <div class="metadata">
+                    <strong>Penyusun:</strong> Muhammad Sidiq Permana, S.Pd. &nbsp;·&nbsp; <strong>Sekolah:</strong> SMA AL Masoem Jatinangor<br>
+                    <strong>Fase / Kelas:</strong> Fase E / Kelas XI SMA (Bimbingan & Konseling)
+                </div>
+                <div class="tag-row">
+                    <span class="tag"><i data-lucide="brain"></i> Kematangan Emosional</span>
+                    <span class="tag"><i data-lucide="heart"></i> Pribadi-Sosial</span>
+                    <span class="tag"><i data-lucide="book-open"></i> CLBK</span>
+                </div>
+            </div>
+
+            <div class="navigation-tabs">
+                <button class="tab-button active" onclick="switchTab('tujuan', this)">Tujuan</button>
+                <button class="tab-button" onclick="switchTab('materi', this)">Uraian Materi</button>
+                <button class="tab-button" onclick="switchTab('evaluasi', this)">Evaluasi</button>
+            </div>
+
+            <div class="content-body">
+                
+                <!-- TAB: TUJUAN -->
+                <div id="tujuan" class="tab-content active">
+                    <h3>Capaian & Tujuan Pembelajaran</h3>
+                    <div class="info-card">
+                        <h4>Aspek SKKPD</h4>
+                        <p>Kematangan Emosional (Bidang Pribadi-Sosial)</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Capaian Layanan (CLBK)</h4>
+                        <p>Menyesuaikan ekspresi perasaan diri dan orang lain secara tepat untuk menyelesaikan konflik secara damai dan efektif.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Tujuan Khusus</h4>
+                        <ol>
+                            <li>Murid mampu mengenali tipe emosi dasar (Model Roda Emosi Plutchik).</li>
+                            <li>Murid mampu menganalisis hubungan siklus kognitif kaitan Pikiran-Perasaan-Perilaku.</li>
+                            <li>Murid mampu mendemonstrasikan regulasi diri menghadapi tekanan akademik menggunakan model peraga simulasi gunung berapi.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- TAB: MATERI -->
+                <div id="materi" class="tab-content">
+                    <h3>Ekspedisi Regulasi Diri</h3>
+                    <p>Emosi manusia diibaratkan seperti sebuah ekosistem kepulauan atau aktivitas alam semesta. Melalui model Roda Emosi Robert Plutchik, kita mengetahui bahwa emosi memiliki tingkatan intensitas yang bervariasi.</p>
+                    
+                    <div class="divider"></div>
+
+                    <div class="info-card">
+                        <h4>🌋 Metafora Gunung Berapi (Tekanan Diri)</h4>
+                        <p>Tekanan akademik, kecemasan ujian, dan stres interpersonal yang dipendam layaknya magma di dalam gunung berapi. Jika tidak dikelola melalui strategi <em>Self-Management</em> (seperti teknik pernapasan, <em>cognitive reframing</em>, atau komunikasi asertif), tumpukan emosi tersebut dapat meletus dan merusak relasi sosial Anda.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>🧠 Siklus Model Kognitif</h4>
+                        <p>Ingat rumus mutlak kesehatan mental remaja: <strong style="color:var(--accent);">Pikiran → Perasaan → Perilaku</strong>. Apabila Anda mampu mengintervensi atau mengubah cara pikir Anda menjadi positif realistis, maka respons emosi dan tindakan luar Anda juga akan ikut menjadi seimbang.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>💡 Teknik Regulasi Darurat</h4>
+                        <p>Saat emosi meledak, gunakan teknik <strong>4-7-8 breathing</strong>: tarik napas 4 detik, tahan 7 detik, hembuskan 8 detik. Ini mengaktifkan sistem parasimpatik untuk menenangkan respons <em>fight-or-flight</em> amygdala.</p>
+                    </div>
+                </div>
+
+                <!-- TAB: EVALUASI -->
+                <div id="evaluasi" class="tab-content">
+                    <div id="quiz-game">
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" id="progress-fill" style="width: 10%"></div>
+                        </div>
+                        <div class="quiz-header">
+                            <span style="font-weight: 600; color: var(--accent); font-size: 0.8rem; display: flex; align-items: center;">
+                                <span class="q-number" id="q-num-badge">1</span>
+                                <span id="question-number">Soal 1 dari 10</span>
+                            </span>
+                            <span id="quiz-score-tracker" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">Terjawab: 0 / 10</span>
+                        </div>
+                        <div id="question-text" class="quiz-question">Memuat soal...</div>
+                        <div class="option-container" id="options-block"></div>
+                        <div class="quiz-nav">
+                            <button class="btn btn-prev" onclick="changeQuestion(-1)" id="btn-prev" disabled>Sebelumnya</button>
+                            <button class="btn btn-next" onclick="changeQuestion(1)" id="btn-next">Selanjutnya</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-result-panel" class="quiz-result">
+                        <div style="font-size: 2.5rem; margin-bottom: 8px;">🎯</div>
+                        <h3 style="color: var(--text-primary); font-size: 1.3rem; font-weight: 600;">Evaluasi Selesai!</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Terima kasih telah menguji pemahaman materi regulasi emosi Anda.</p>
+                        <div class="score-badge" id="final-score">0 / 100</div>
+                        <p class="result-feedback" id="result-feedback"></p>
+                        <button class="btn btn-accent" onclick="restartQuiz()">Ulangi Evaluasi</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ====== PANEL KANAN: IFRAME ASSEMBLR 3D/AR ====== -->
+        <div class="right-panel">
+            <div class="ar-indicator">
+                <span class="pulse-dot"></span>
+                Simulasi 3D / AR
+            </div>
+            <div class="panel-label">
+                <i data-lucide="box" style="width:12px;height:12px;"></i>
+                Assemblr World — Gunung Berapi
+            </div>
+            <div class="iframe-container">
+                <iframe src='https://viewer.assemblrworld.com/Embed/-TAJycFYWs3afJKWKlnw' allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" allowFullScreen></iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Tab Switching
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+
+        // Quiz Data
+        const quizData = [
+            {
+                q: "Menurut model kognitif perilaku, urutan jalannya respons psikis yang tepat adalah...",
+                options: ["Pikiran - Perasaan - Perilaku", "Perilaku - Perasaan - Pikiran", "Perasaan - Pikiran - Perilaku", "Pikiran - Perilaku - Perasaan", "Perilaku - Pikiran - Perasaan"],
+                correct: 0
+            },
+            {
+                q: "Bagian otak manusia yang berfungsi merespons ancaman emosional instan secara cepat (flight or fight) yaitu...",
+                options: ["Prefrontal Cortex", "Cerebellum", "Amygdala", "Medulla Oblongata", "Talamus"],
+                correct: 2
+            },
+            {
+                q: "Dalam Roda Emosi Plutchik, penggabungan rasa sedih dan terkejut yang mendalam menghasilkan emosi kompleks berupa...",
+                options: ["Cinta", "Kekecewaan / Disappointment", "Optimisme", "Agresivitas", "Penyesalan"],
+                correct: 1
+            },
+            {
+                q: "Metafora tumpukan magma di dalam gunung berapi paling tepat menggambarkan kondisi psikologis apa?",
+                options: ["Kebahagiaan yang meluap", "Emosi negatif dan tekanan stres akademik yang dipendam", "Motivasi belajar yang tinggi", "Ketenangan batin atau oase diri", "Kemampuan adaptasi lingkungan baru"],
+                correct: 1
+            },
+            {
+                q: "Teknik regulasi emosi darurat berupa teknik pernapasan dalam yang benar menggunakan hitungan ritme...",
+                options: ["Ritme 1-2-3", "Ritme 5-5-5", "Ritme 4-7-8", "Ritme 10-10-10", "Ritme bebas"],
+                correct: 2
+            },
+            {
+                q: "Menyampaikan pendapat atau perasaan diri secara jujur tanpa merugikan atau menyerang hak orang lain disebut komunikasi...",
+                options: ["Pasif", "Agresif", "Asertif", "Manipulatif", "Submisif"],
+                correct: 2
+            },
+            {
+                q: "Manakah yang merupakan contoh strategi kognitif (Cognitive Reframing) saat menghadapi kegagalan nilai ujian?",
+                options: ["Menyalahkan guru pengampu", "Mengurung diri di dalam kamar sepanjang hari", "Mengatakan 'Ini hanyalah umpan balik untuk belajar lebih giat'", "Merobek kertas ujian", "Berpura-pura tidak ada ujian"],
+                correct: 2
+            },
+            {
+                q: "Berikut yang termasuk pilar utama di dalam Self-Management, kecuali...",
+                options: ["Self-Awareness (Kesadaran Diri)", "Self-Regulation (Regulasi Diri)", "Self-Motivation (Motivasi Diri)", "Self-Destruction (Perusakan Diri)", "Manajemen Stres Berkelanjutan"],
+                correct: 3
+            },
+            {
+                q: "Fungsi utama dari melakukan check-in emosi harian secara rutin bagi remaja adalah...",
+                options: ["Mendapatkan pujian dari konselor sekolah", "Meningkatkan ego diri di kelas", "Membantu melacak pola pemicu stres (triggers) pribadi", "Menghindari seluruh kewajiban belajar akademis", "Membandingkan diri dengan teman"],
+                correct: 2
+            },
+            {
+                q: "Jika emosi negatif dianalogikan sebagai letusan gunung berapi, langkah preventif terbaik sebelum meledak destruktif ialah...",
+                options: ["Melarikan diri dari kenyataan", "Melakukan katarsis emosi dengan merusak barang", "Mempraktikkan teknik regulasi (grounding/breathing)", "Menyimpan rapat semua dendam", "Membantah masukan konselor"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        function loadQuestion() {
+            const q = quizData[currentQuestionIndex];
+            
+            document.getElementById("question-number").innerText = `Soal ${currentQuestionIndex + 1} dari ${quizData.length}`;
+            document.getElementById("q-num-badge").innerText = currentQuestionIndex + 1;
+            document.getElementById("question-text").innerText = q.q;
+            
+            const optionsBlock = document.getElementById("options-block");
+            optionsBlock.innerHTML = "";
+            
+            const alphabet = ['A', 'B', 'C', 'D', 'E'];
+            
+            q.options.forEach((option, index) => {
+                const isSelected = userAnswers[currentQuestionIndex] === index;
+                const label = document.createElement("label");
+                label.className = "option-label" + (isSelected ? " selected" : "");
+                label.innerHTML = `
+                    <input type="radio" name="q-option" value="${index}" ${isSelected ? "checked" : ""} onchange="saveAnswer(${index}, this)">
+                    <span><strong style="color:var(--accent);margin-right:6px;">${alphabet[index]}.</strong> ${option}</span>
+                `;
+                optionsBlock.appendChild(label);
+            });
+
+            const btnPrev = document.getElementById("btn-prev");
+            btnPrev.disabled = currentQuestionIndex === 0;
+
+            const btnNext = document.getElementById("btn-next");
+            if (currentQuestionIndex === quizData.length - 1) {
+                btnNext.innerText = "Selesai & Hitung";
+                btnNext.className = "btn btn-accent";
+            } else {
+                btnNext.innerText = "Selanjutnya";
+                btnNext.className = "btn btn-next";
+            }
+
+            const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById("progress-fill").style.width = progress + "%";
+
+            updateScoreTracker();
+        }
+
+        function saveAnswer(selectedIndex, radioEl) {
+            userAnswers[currentQuestionIndex] = selectedIndex;
+            document.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+            radioEl.closest('.option-label').classList.add('selected');
+            updateScoreTracker();
+        }
+
+        function updateScoreTracker() {
+            let answeredCount = userAnswers.filter(ans => ans !== null).length;
+            document.getElementById("quiz-score-tracker").innerText = `Terjawab: ${answeredCount} / 10`;
+        }
+
+        function changeQuestion(direction) {
+            if (currentQuestionIndex === quizData.length - 1 && direction === 1) {
+                calculateFinalScore();
+                return;
+            }
+            
+            let targetIndex = currentQuestionIndex + direction;
+            if (targetIndex >= 0 && targetIndex < quizData.length) {
+                currentQuestionIndex = targetIndex;
+                loadQuestion();
+            }
+        }
+
+        function calculateFinalScore() {
+            let correctCount = 0;
+            quizData.forEach((question, index) => {
+                if (userAnswers[index] === question.correct) {
+                    correctCount++;
+                }
+            });
+
+            let finalScoreValue = (correctCount / quizData.length) * 100;
+            
+            document.getElementById("quiz-game").style.display = "none";
+            const resultPanel = document.getElementById("quiz-result-panel");
+            resultPanel.style.display = "block";
+            
+            const scoreEl = document.getElementById("final-score");
+            scoreEl.innerText = `${finalScoreValue} / 100`;
+            
+            scoreEl.className = "score-badge";
+            if (finalScoreValue < 60) scoreEl.classList.add("fail");
+            else if (finalScoreValue < 80) scoreEl.classList.add("low");
+            
+            let feedbackText = "";
+            if (finalScoreValue >= 80) {
+                feedbackText = "Luar biasa! Anda memiliki pemahaman regulasi emosi diri (Self-Management) yang sangat matang. Teruskan kesadaran ini dalam kehidupan sehari-hari!";
+            } else if (finalScoreValue >= 60) {
+                feedbackText = "Bagus! Anda memahami dasar-dasar emosi. Silakan eksplorasi kembali visual model 3D di samping kanan untuk lebih meresapi materi.";
+            } else {
+                feedbackText = "Jangan berkecil hati. Mari diskusikan kembali hasil peta emosi ini bersama Guru BK Anda di ruang konseling. Setiap langkah belajar adalah kemajuan!";
+            }
+            document.getElementById("result-feedback").innerText = feedbackText;
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            document.getElementById("quiz-result-panel").style.display = "none";
+            document.getElementById("quiz-game").style.display = "block";
+            loadQuestion();
+        }
+
+        window.onload = function() {
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>
